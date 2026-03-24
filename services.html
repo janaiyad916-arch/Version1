@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الرفق بالحيوان - LOVING-HOMES</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+<style>
+/* الهيدر */
+header {
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    background-color: #333;
+    padding: 15px 20px;
+    position: relative;
+}
+header .logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #ffcc00;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+}
+nav {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+nav a {
+    color: #ffcc00;
+    margin: 0 10px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+nav a:hover { color: white; }
+.menu-toggle {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: none;
+    font-size: 25px;
+    cursor: pointer;
+    color: #ffcc00;
+}
+/* زر تغيير اللغة */
+.lang-toggle {
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    padding: 8px 12px;
+    background-color: #ffcc00;
+    color: #333;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.lang-toggle:hover {
+    background-color: #ff9900;
+    color: white;
+}
+@media (max-width: 768px) {
+    nav {
+        display: none;
+        flex-direction: column;
+        background-color: #444;
+        width: 100%;
+        position: static;
+        transform: none;
+        padding: 10px 0;
+    }
+    nav a { margin: 10px 0; }
+    .menu-toggle { display: block; }
+}
+/* القسم الرئيسي */
+.section {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 40px 20px;
+    text-align: center;
+    background-color: #f9f9f9;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    color: #333;
+}
+.section h1 { font-size: 32px; margin-bottom: 20px; }
+.section p { font-size: 18px; line-height: 1.8; margin-bottom: 30px; }
+.section img {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    display: inline-block;
+    margin: 10px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.section button {
+    margin: 10px;
+    padding: 12px 25px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    background-color: #ffcc00;
+    color: #333;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.section button:hover { background-color: #ff9900; color: white; }
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #fff;
+    margin-top: 40px;
+    box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🐶 LOVING-HOMES</div>
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+<nav id="navLinks">
+<a href="index.html">الرئيسية</a>
+<a href="about.html">من نحن</a>
+<a href="services.html">الخدمات</a>
+<a href="gallery.html">المعرض</a>
+<a href="sustainability.html">الرفق بالحيوان</a>
+<a href="contact.html">تواصل معنا</a>
+</nav>
+</header>
+
+<div class="section">
+<h1 id="sustainTitle">الرفق بالحيوان</h1>
+<p id="sustainText">
+في <strong>LOVING-HOMES</strong> نحرص على رفاهية الحيوانات الأليفة وسلامتها.  
+نوفر بيئة آمنة ومريحة للكلاب، مع الاهتمام بالغذاء الصحي، الترفيه، والرعاية الطبية المستمرة.  
+هدفنا أن يشعر كل كلب وكأنه في منزله الخاص، مع الحب والاهتمام اللازمين.
+</p>
+
+<!-- صور توضيحية -->
+<img src="https://thumbs.dreamstime.com/b/dog-breed-spitz-beige-color-colorbeige-lying-green-lawn-164158940.jpg" alt="كلب لطيف">
+<img src="https://images.unsplash.com/photo-1558788353-f76d92427f16" alt="كلب يلعب">
+<img src="https://www.saatva.com/blog/wp-content/uploads/2020/12/5c889690-b14c-4669-9ac8-ebd61cf1d6cb_how-to-sleep-train-your-dog-or-cat-main-4.jpg" alt="كلب نائم">
+<img src="https://images.unsplash.com/photo-1507146426996-ef05306b995a" alt="جرو صغير">
+
+<!-- أزرار -->
+<button onclick="toggleSpeaking()">🔊 تشغيل / إيقاف الصوت</button>
+<button onclick="zoomIn()">🔍 تكبير</button>
+<button onclick="zoomOut()">🔎 تصغير</button>
+</div>
+
+<!-- قسم الحزم -->
+<div class="packages-section">
+<h2>الحزم المقدمة</h2>
+
+<div class="packages-container">
+
+<div class="package-card">
+<h3>الحزمة المميزة</h3>
+<ul>
+<li>المشي أربع مرات يوميًا</li>
+<li>ممارسة أربعة أنشطة يوميًا</li>
+<li>مساحة عشب خاصة</li>
+<li>تحديثات وصور يومية</li>
+<li>مكافآت حسب الاتفاق مع صاحب الحيوان</li>
+</ul>
+</div>
+
+<div class="package-card">
+<h3>الحزمة الكلاسيكية</h3>
+<ul>
+<li>المشي ثلاث مرات يوميًا</li>
+<li>ممارسة ثلاثة أنشطة يوميًا</li>
+<li>حظيرة لعب داخلية</li>
+<li>منطقة للاسترخاء</li>
+<li>جلسة حلاقة وتنظيف</li>
+</ul>
+</div>
+
+<div class="package-card">
+<h3>حزمة اليوم الواحد</h3>
+<ul>
+<li>المشي مرتين يوميًا</li>
+<li>منطقة لعب خارجية</li>
+<li>مسار الرشاقة</li>
+<li>حفر في الرمل</li>
+</ul>
+</div>
+
+</div>
+
+<p class="custom-note">
+تتوفر حزم مخصصة للإقامات الطويلة أو للكلاب ذات المتطلبات الإضافية. يرجى التواصل معنا لترتيب الحزمة المناسبة.
+</p>
+
+</div>
+
+
+<footer>© 2026 LOVING-HOMES</footer>
+
+<script>
+const texts = {
+    ar: {
+        sustainTitle: "الرفق بالحيوان",
+        sustainText: "في <strong>LOVING-HOMES</strong> نحرص على رفاهية الحيوانات الأليفة وسلامتها.  نوفر بيئة آمنة ومريحة للكلاب، مع الاهتمام بالغذاء الصحي، الترفيه، والرعاية الطبية المستمرة.  هدفنا أن يشعر كل كلب وكأنه في منزله الخاص، مع الحب والاهتمام اللازمين."
+    },
+    en: {
+        sustainTitle: "Animal Welfare",
+        sustainText: "At <strong>LOVING-HOMES</strong>, we care about the well-being and safety of pets. We provide a safe and comfortable environment for dogs, with healthy food, entertainment, and continuous medical care. Our goal is for every dog to feel at home with love and attention."
+    }
+};
+
+let currentLang = 'ar';
+let speaking = false;
+let utterance;
+
+// متغير نسبة التكبير
+let currentZoom = 1;
+
+
+
+
+function toggleSpeaking() {
+    if (speaking) { speechSynthesis.cancel(); speaking = false; } 
+    else { startSpeaking(texts[currentLang].sustainText); }
+}
+
+function startSpeaking(text) {
+    utterance = new SpeechSynthesisUtterance(text.replace(/<[^>]+>/g,''));
+    utterance.lang = currentLang === 'ar' ? 'ar-SA' : 'en-US';
+    speechSynthesis.speak(utterance);
+    speaking = true;
+    utterance.onend = () => { speaking = false; }
+}
+
+// دوال التكبير / التصغير
+function zoomIn(){
+    currentZoom += 0.1;
+    document.body.style.transform = `scale(${currentZoom})`;
+    document.body.style.transformOrigin = "top center";
+}
+
+function zoomOut(){
+    currentZoom -= 0.1;
+    if(currentZoom < 0.5) currentZoom = 0.5;
+    document.body.style.transform = `scale(${currentZoom})`;
+    document.body.style.transformOrigin = "top center";
+}
+
+window.onload = () => { startSpeaking(texts[currentLang].sustainText); };
+</script>
+
+</body>
+</html>

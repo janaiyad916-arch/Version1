@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOVING-HOMES</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+<style>
+header {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background-color:#333;
+    padding:15px 20px;
+    position:relative;
+}
+header .logo {
+    font-size:24px;
+    font-weight:bold;
+    color:#ffcc00;
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    text-align:center;
+}
+nav {
+    position:absolute;
+    right:20px;
+    top:50%;
+    transform:translateY(-50%);
+}
+nav a {
+    color:#ffcc00;
+    margin:0 10px;
+    text-decoration:none;
+    font-weight:500;
+    transition:0.3s;
+}
+nav a:hover { color:white; }
+.menu-toggle {
+    position:absolute;
+    left:20px;
+    top:50%;
+    transform:translateY(-50%);
+    display:none;
+    font-size:25px;
+    cursor:pointer;
+    color:#ffcc00;
+}
+@media (max-width:768px){
+    nav { display:none; flex-direction:column; background-color:#444; width:100%; position:static; transform:none; padding:10px 0; }
+    nav a { margin:10px 0; }
+    .menu-toggle { display:block; }
+}
+.section {
+    max-width:900px;
+    margin:40px auto;
+    padding:40px 20px;
+    text-align:center;
+    background-color:#f9f9f9;
+    border-radius:15px;
+    box-shadow:0 6px 15px rgba(0,0,0,0.1);
+    color:#333;
+}
+.section p { font-size:18px; line-height:1.8; margin-bottom:30px; }
+.section img { width:100%; max-width:300px; height:auto; display:inline-block; margin:10px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.2); }
+.section button {
+    margin:10px;
+    padding:12px 25px;
+    font-size:16px;
+    cursor:pointer;
+    border:none;
+    border-radius:5px;
+    background-color:#ffcc00;
+    color:#333;
+    font-weight:bold;
+    transition:0.3s;
+}
+.section button:hover { background-color:#ff9900; color:white; }
+footer { text-align:center; padding:20px; background-color:#fff; margin-top:40px; box-shadow:0 -2px 5px rgba(0,0,0,0.1); font-weight:bold; }
+.lang-toggle { padding:8px 12px; background-color:#ffcc00; color:#333; border:none; border-radius:5px; cursor:pointer; font-weight:bold; margin-top:10px; }
+.lang-toggle:hover { background-color:#ff9900; color:white; }
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🐶 LOVING-HOMES</div>
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+<nav id="navLinks">
+<a href="index.html">الرئيسية</a>
+<a href="about.html">من نحن</a>
+<a href="services.html">الخدمات</a>
+<a href="gallery.html">المعرض</a>
+<a href="sustainability.html">الرفق بالحيوان</a>
+<a href="contact.html">تواصل معنا</a>
+</nav>
+</header>
+
+<div style="text-align:center;">
+</div>
+
+<div class="section">
+<h1 id="mainTitle">مرحبًا بكم في LOVING-HOMES</h1>
+<p id="mainText">
+الكلاب من أكثر الحيوانات وفاءً للإنسان، فهي رفيق مخلص وصديق رائع في الحياة اليومية.
+تحتاج الكلاب إلى العناية والاهتمام، مثل الطعام الصحي، والمكان الآمن، واللعب، والنشاط.
+كما أن تدريب الكلاب والاهتمام بصحتها يساعدها على العيش بسعادة.
+في <strong>LOVING-HOMES</strong> يمكنكم التعرف على معلومات عن الكلاب، ومشاهدة صور جميلة لها، والتعرف على طرق العناية بها.
+</p>
+
+<button onclick="readText(mainText.innerText)">🔊 تشغيل / إيقاف الصوت</button>
+<button onclick="zoomIn()">🔍 تكبير</button>
+<button onclick="zoomOut()">🔎 تصغير</button>
+
+<br><br>
+<img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1" alt="كلب">
+<img src="https://images.unsplash.com/photo-1507146426996-ef05306b995a" alt="كلب">
+<img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d" alt="كلب">
+<img src="https://images.unsplash.com/photo-1517849845537-4d257902454a" alt="كلب">
+</div>
+
+<footer>
+© 2026 LOVING-HOMES
+</footer>
+
+<script>
+let currentLang = 'ar';
+const texts = {
+    ar: { mainTitle: "مرحبًا بكم في LOVING-HOMES", mainText: "الكلاب من أكثر الحيوانات وفاءً للإنسان، فهي رفيق مخلص وصديق رائع في الحياة اليومية. تحتاج الكلاب إلى العناية والاهتمام، مثل الطعام الصحي، والمكان الآمن، واللعب، والنشاط. كما أن تدريب الكلاب والاهتمام بصحتها يساعدها على العيش بسعادة. في LOVING-HOMES يمكنكم التعرف على معلومات عن الكلاب، ومشاهدة صور جميلة لها، والتعرف على طرق العناية بها." },
+    en: { mainTitle: "Welcome to LOVING-HOMES", mainText: "Dogs are among the most loyal animals to humans. They are faithful companions and wonderful friends in daily life. Dogs need care and attention such as healthy food, a safe place, play, and activity. Training and caring for dogs helps them live happily. At LOVING-HOMES you can learn about dogs, see beautiful photos, and discover ways to care for them." }
+};
+
+
+// الصوت
+let synth = window.speechSynthesis;
+let utterance;
+function readText(text) {
+    if (synth.speaking) {
+        synth.cancel();
+        return;
+    }
+    utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = currentLang === 'ar' ? 'ar-SA' : 'en-US';
+    synth.speak(utterance);
+}
+
+// تكبير وتصغير
+function zoomIn() { document.querySelector('.section').style.transform = "scale(1.1)"; }
+function zoomOut() { document.querySelector('.section').style.transform = "scale(1)"; }
+</script>
+
+</body>
+</html>

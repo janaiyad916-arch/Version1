@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المعرض - LOVING-HOMES</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+<style>
+header { display:flex; justify-content:center; align-items:center; background-color:#333; padding:15px 20px; position:relative;}
+header .logo { font-size:24px; font-weight:bold; color:#ffcc00; position:absolute; left:50%; transform:translateX(-50%); text-align:center; }
+nav { position:absolute; right:20px; top:50%; transform:translateY(-50%);}
+nav a { color:#ffcc00; margin:0 10px; text-decoration:none; font-weight:500; transition:0.3s; }
+nav a:hover { color:white; }
+.menu-toggle { position:absolute; left:20px; top:50%; transform:translateY(-50%); display:none; font-size:25px; cursor:pointer; color:#ffcc00; }
+.lang-toggle { position:absolute; top:15px; left:20px; padding:8px 12px; background-color:#ffcc00; color:#333; border:none; border-radius:5px; cursor:pointer; font-weight:bold; }
+.lang-toggle:hover { background-color:#ff9900; color:white; }
+@media(max-width:768px){ nav{display:none; flex-direction:column; background-color:#444; width:100%; position:static; transform:none; padding:10px 0;} nav a{margin:10px 0;} .menu-toggle{display:block;} }
+.section { max-width:1100px; margin:40px auto; padding:30px; text-align:center; }
+.gallery { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; }
+.gallery-card { width:250px; border-radius:12px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.2); transition:0.3s; background:white; }
+.gallery-card:hover { transform:scale(1.05); }
+.gallery-card img { width:100%; height:200px; object-fit:cover; }
+.gallery-card p { padding:10px; font-size:16px; }
+footer { text-align:center; padding:20px; background-color:#fff; margin-top:40px; box-shadow:0 -2px 5px rgba(0,0,0,0.1); font-weight:bold; }
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🐶 LOVING-HOMES</div>
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+<nav id="navLinks">
+<a href="index.html">الرئيسية</a>
+<a href="about.html">من نحن</a>
+<a href="services.html">الخدمات</a>
+<a href="gallery.html">المعرض</a>
+<a href="sustainability.html">الرفق بالحيوان</a>
+<a href="contact.html">تواصل معنا</a>
+</nav>
+</header>
+
+<div class="section">
+<h2 id="galleryTitle">معرض الكلاب</h2>
+<p id="galleryText">مجموعة من الصور الجميلة للكلاب داخل فندق LOVING-HOMES.</p>
+
+<div class="gallery">
+<div class="gallery-card"><img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1"><p>كلب لطيف</p></div>
+<div class="gallery-card"><img src="https://images.unsplash.com/photo-1507146426996-ef05306b995a"><p>جرو صغير</p></div>
+<div class="gallery-card"><img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d"><p>كلب مرح</p></div>
+<div class="gallery-card"><img src="https://images.unsplash.com/photo-1517849845537-4d257902454a"><p>كلب يلعب</p></div>
+<div class="gallery-card"><img src="https://images.unsplash.com/photo-1560807707-8cc77767d783"><p>كلب سعيد</p></div>
+<div class="gallery-card"><img src="https://tse3.mm.bing.net/th/id/OIP.9HTVTcARepQd8kx11WnGXgHaEK?rs=1&pid=ImgDetMain&o=7&rm=3"><p>كلب في الطبيعة</p></div>
+</div>
+
+<button onclick="toggleSpeaking()">🔊 تشغيل / إيقاف الصوت</button>
+<button onclick="zoomIn()">🔍 تكبير</button>
+<button onclick="zoomOut()">🔎 تصغير</button>
+
+</div>
+
+<footer>© 2026 LOVING-HOMES</footer>
+
+<script>
+const texts = {
+ar:{galleryTitle:"معرض الكلاب", galleryText:"مجموعة من الصور الجميلة للكلاب داخل فندق LOVING-HOMES."},
+en:{galleryTitle:"Dog Gallery", galleryText:"A collection of beautiful dog images inside LOVING-HOMES."}
+};
+let currentLang='ar';
+let speaking=false;
+let utterance;
+
+function toggleSpeaking(){ if(speaking){ speechSynthesis.cancel(); speaking=false; } else{ startSpeaking(texts[currentLang].galleryText); } }
+function startSpeaking(text){ utterance=new SpeechSynthesisUtterance(text.replace(/<[^>]+>/g,'')); utterance.lang=currentLang==='ar'?'ar-SA':'en-US'; speechSynthesis.speak(utterance); speaking=true; utterance.onend=()=>{speaking=false;} }
+function zoomIn(){ document.body.style.zoom=(parseFloat(getComputedStyle(document.body).zoom||1)+0.1);}
+function zoomOut(){ document.body.style.zoom=(parseFloat(getComputedStyle(document.body).zoom||1)-0.1);}
+window.onload=()=>{ startSpeaking(texts[currentLang].galleryText); }
+</script>
+
+</body>
+</html>

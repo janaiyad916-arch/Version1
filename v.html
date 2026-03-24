@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loving Homes Dog Hotel - فندق لوفينغ هومز للكلاب</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ============ رأس الصفحة (Header) ============ -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>🐕 Loving Homes Dog Hotel</h1>
+                <p class="tagline">أفضل فندق للكلاب في هونج كونج</p>
+            </div>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#facilities">المرافق</a></li>
+                    <li><a href="#packages">الحزم</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============ القسم الرئيسي (Hero Section) ============ -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>مرحباً بك في فندق لوفينغ هومز للكلاب</h2>
+            <p>نوفر أفضل رعاية وراحة لحيوانك الأليف في بيئة آمنة وودية</p>
+            <button class="btn btn-primary" onclick="scrollToSection('packages')">اعرف حزمنا</button>
+        </div>
+    </section>
+
+    <!-- ============ قسم المرافق (Facilities Section) ============ -->
+    <section id="facilities" class="facilities">
+        <div class="container">
+            <h2 class="section-title">مرافقنا المميزة</h2>
+            <div class="facilities-grid">
+                <!-- بطاقة المرفق 1 -->
+                <div class="facility-card">
+                    <div class="facility-icon">✂️</div>
+                    <h3>خدمة الحلاقة</h3>
+                    <p>حلاقة احترافية وعناية بالفراء بأيدي خبراء مدربين</p>
+                </div>
+
+                <!-- بطاقة المرفق 2 -->
+                <div class="facility-card">
+                    <div class="facility-icon">🌡️</div>
+                    <h3>غرف مكيفة ومدفأة</h3>
+                    <p>غرف مريحة مع تحكم درجة الحرارة على مدار السنة</p>
+                </div>
+
+                <!-- بطاقة المرفق 3 -->
+                <div class="facility-card">
+                    <div class="facility-icon">🚗</div>
+                    <h3>خدمة التوصيل</h3>
+                    <p>توصيل آمن من وإلى منزلك بسهولة وراحة</p>
+                </div>
+
+                <!-- بطاقة المرفق 4 -->
+                <div class="facility-card">
+                    <div class="facility-icon">🌳</div>
+                    <h3>مراعي خارجية</h3>
+                    <p>مساحات واسعة آمنة للعب والركض والتمارين</p>
+                </div>
+
+                <!-- بطاقة المرفق 5 -->
+                <div class="facility-card">
+                    <div class="facility-icon">🏥</div>
+                    <h3>خدمات بيطرية</h3>
+                    <p>رعاية بيطرية متخصصة على مدار 24 ساعة</p>
+                </div>
+
+                <!-- بطاقة المرفق 6 -->
+                <div class="facility-card">
+                    <div class="facility-icon">📹</div>
+                    <h3>مراقبة مباشرة</h3>
+                    <p>كاميرات مراقبة لضمان سلامة وراحة حيوانك</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ قسم الحزم (Packages Section) ============ -->
+    <section id="packages" class="packages">
+        <div class="container">
+            <h2 class="section-title">حزمنا الخدمية</h2>
+            <div class="packages-grid">
+                <!-- الحزمة المميزة (Elite) -->
+                <div class="package-card elite">
+                    <div class="package-badge">المميزة</div>
+                    <h3>حزمة Elite</h3>
+                    <p class="price">$50 <span>يومياً</span></p>
+                    <ul class="features">
+                        <li>✓ 4 جلسات لعب يومية</li>
+                        <li>✓ مساحة عشبية خاصة</li>
+                        <li>✓ تصوير يومي</li>
+                        <li>✓ حلاقة أسبوعية</li>
+                        <li>✓ وجبات غذائية خاصة</li>
+                        <li>✓ مراقبة 24/7</li>
+                    </ul>
+                    <button class="btn btn-secondary" onclick="openBooking('elite')">احجز الآن</button>
+                </div>
+
+                <!-- الحزمة الكلاسيكية (Classic) -->
+                <div class="package-card classic">
+                    <div class="package-badge">الشهيرة</div>
+                    <h3>حزمة Classic</h3>
+                    <p class="price">$35 <span>يومياً</span></p>
+                    <ul class="features">
+                        <li>✓ 3 جلسات لعب يومية</li>
+                        <li>✓ حظيرة عشب داخلية</li>
+                        <li>✓ غرفة نوم مريحة</li>
+                        <li>✓ وجبات منتظمة</li>
+                        <li>✓ مراقبة 24/7</li>
+                    </ul>
+                    <button class="btn btn-secondary" onclick="openBooking('classic')">احجز الآن</button>
+                </div>
+
+                <!-- الحزمة اليومية (Day) -->
+                <div class="package-card day">
+                    <div class="package-badge">اقتصادية</div>
+                    <h3>حزمة Day</h3>
+                    <p class="price">$20 <span>يومياً</span></p>
+                    <ul class="features">
+                        <li>✓ جلسة لعب واحدة</li>
+                        <li>✓ مساحة لعب مشتركة</li>
+                        <li>✓ وجبة واحدة</li>
+                        <li>✓ مراقبة أساسية</li>
+                    </ul>
+                    <button class="btn btn-secondary" onclick="openBooking('day')">احجز الآن</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ قسم الاتصال والحجز (Contact Section) ============ -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">اتصل بنا</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>معلومات التواصل</h3>
+                    <p><strong>الهاتف:</strong> +852-1234-5678</p>
+                    <p><strong>البريد الإلكتروني:</strong> info@lovinghomes.hk</p>
+                    <p><strong>العنوان:</strong> 123 Pet Street, Hong Kong</p>
+                    <p><strong>ساعات العمل:</strong> 24/7</p>
+                </div>
+
+                <form class="contact-form" id="contactForm">
+                    <h3>نموذج الحجز السريع</h3>
+                    <div class="form-group">
+                        <label for="name">اسم صاحب الحيوان:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="petName">اسم الحيوان الأليف:</label>
+                        <input type="text" id="petName" name="petName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">رقم الهاتف:</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="checkIn">تاريخ الدخول:</label>
+                        <input type="date" id="checkIn" name="checkIn" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="checkOut">تاريخ الخروج:</label>
+                        <input type="date" id="checkOut" name="checkOut" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="package">اختر الحزمة:</label>
+                        <select id="package" name="package" required>
+                            <option value="">-- اختر حزمة --</option>
+                            <option value="elite">حزمة Elite ($50/يوم)</option>
+                            <option value="classic">حزمة Classic ($35/يوم)</option>
+                            <option value="day">حزمة Day ($20/يوم)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">ملاحظات إضافية:</label>
+                        <textarea id="message" name="message" rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">إرسال الحجز</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ التذييل (Footer) ============ -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Loving Homes Dog Hotel. جميع الحقوق محفوظة.</p>
+            <p>تم تطويره بواسطة طالب BTEC IT Level 3</p>
+        </div>
+    </footer>
+
+    <!-- ربط ملف JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
